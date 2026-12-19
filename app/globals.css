@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Look and feel ported from nortal-abm/web/index.html (ABM Intelligence Engine):
+   slate background, navy gradient header, Outfit display + Inter body, blue primary,
+   emerald for done, glass cards. Light only, like the source. */
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+  --font-mono: var(--font-geist-mono);
+  --color-navy-900: #0a0f1e;
+  --color-navy-800: #0f172a;
+  --color-navy-700: #1a2332;
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes stepEnter { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes progressShimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+body { background: #f1f5f9; color: #1e293b; font-size: 15px; }
+
+.header-grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); }
+.glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(226,232,240,0.8); }
+.wizard-step { animation: stepEnter 0.35s ease-out forwards; }
+.fade-up { animation: fadeUp 0.4s ease-out forwards; }
+.progress-bar-active { background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6); background-size: 200% 100%; animation: progressShimmer 1.5s ease-in-out infinite; }
+::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+.step-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-outfit); font-weight: 600; font-size: 13px; transition: all 0.3s ease; }
+.step-dot.future { background: #f1f5f9; color: #94a3b8; border: 2px solid #e2e8f0; }
+.step-dot.current { background: #3b82f6; color: white; border: 2px solid #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+.step-dot.done { background: #10b981; color: white; border: 2px solid #10b981; cursor: pointer; }
+.step-line { height: 2px; flex: 1; max-width: 80px; transition: background 0.3s ease; }
+.step-line.done { background: #10b981; }
+.step-line.pending { background: #e2e8f0; }
+
+.btn-primary { @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-display font-semibold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-500/20 transition-all disabled:opacity-40 disabled:cursor-not-allowed; }
+.btn-secondary { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-display font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all disabled:opacity-40; }
+.btn-outline { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-display font-semibold text-slate-600 bg-white hover:bg-slate-50 border border-slate-200 transition-all disabled:opacity-40; }
+.input { @apply w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 transition-all; }
+.input-sm { @apply bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-700 outline-none focus:border-blue-400 transition-all; }
+.label-caps { @apply font-display font-semibold text-xs text-slate-500 uppercase tracking-wider; }
+.checkbox { @apply rounded border-slate-300 accent-blue-500; }
+.chip { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-all; }
+.chip-on { @apply bg-blue-50 text-blue-700 border-blue-200; }
+.chip-off { @apply bg-white text-slate-500 border-slate-200 hover:border-slate-300; }

@@ -1,0 +1,20 @@
+{
+  "sender": {
+    "url": "https://www.linkedin.com/in/fixture-demo-sender",
+    "name": "Demo Sender (fictional)",
+    "headline": "Fractional COO for family-owned manufacturers | Ops systems that survive the next generation",
+    "company_name": "Keystone Ops Partners",
+    "company_url": "https://www.linkedin.com/company/fixture-keystone-ops",
+    "company_description": "Fractional operations leadership and succession-ready operating systems for privately held manufacturers and distributors, $20M–$200M revenue.",
+    "company_only_from_profile": false
+  },
+  "positioning": {
+    "who_they_are": "A former plant GM turned fractional COO who runs a small operations advisory firm.",
+    "what_they_sell": "Fractional COO engagements and operating-system installs (KPIs, cadences, org design) for owner-led companies.",
+    "who_they_serve": "Owners, CEOs and COOs of privately held or family-owned manufacturers and distributors in the US, roughly $20M–$200M revenue.",
+    "niche": "Family businesses going through a leadership transition or a growth stall where the owner is still the bottleneck.",
+    "target_titles": ["CEO", "COO", "President", "Owner", "Chief of Staff", "Managing Director"],
+    "target_industries": ["Manufacturing", "Distribution", "Logistics", "Construction"],
+    "anti_targets": ["Students", "Recruiters", "Job seekers", "Agencies or vendors selling to the sender", "Pre-revenue startup founders", "Employees of large public corporations"]
+  }
+}

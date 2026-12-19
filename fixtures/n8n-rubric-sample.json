@@ -1,0 +1,62 @@
+{
+  "questions": {
+    "role": {
+      "type": "choice",
+      "instructions": "Which role does this person hold, judging only from their job title? Answer \"unknown\" when the title is empty or too vague.",
+      "criteria": {
+        "ceo": "Chief Executive Officer, Founder & CEO, President & CEO.",
+        "coo": "Chief Operating Officer, COO. Not Operations Manager.",
+        "other_executive": "CFO, CTO, VP, Managing Director not listed above.",
+        "not_executive": "Managers, individual contributors, students.",
+        "unknown": "Empty or vague title."
+      },
+      "fields": ["title", "name_suffixes"]
+    },
+    "company_type": {
+      "type": "choice",
+      "instructions": "What kind of company is this, judging only from the company name and job title? Answer \"unclear\" when there is no industry signal.",
+      "criteria": {
+        "manufacturing": "Names with Manufacturing, Fabrication, Metals, Tool & Die, Castings.",
+        "professional_services": "Consulting, agencies, legal, accounting.",
+        "tech_or_software": "Software, SaaS, IT.",
+        "finance": "Banking, investment, insurance.",
+        "healthcare": "Hospitals, clinics, pharma, health tech.",
+        "education_or_nonprofit": "Schools, universities, non-profits, government.",
+        "other": "A clear industry that is not listed.",
+        "unclear": "The company name and title carry no industry signal."
+      },
+      "fields": ["company", "title"]
+    },
+    "disqualified": {
+      "type": "noul",
+      "instructions": "This person is a recruiter.",
+      "criteria": { "true": "Title mentions recruiting or talent acquisition.", "false": "Any other title." },
+      "fields": ["title", "company", "name_suffixes"]
+    },
+    "is_big_public_brand": {
+      "type": "noul",
+      "instructions": "The company is a well-known large public corporation.",
+      "fields": ["company"]
+    },
+    "fit": {
+      "type": "score",
+      "instructions": "How likely is this person to buy a fractional COO engagement?",
+      "criteria": ["No fit", "Weak", "Plausible", "Strong", "Bullseye"],
+      "fields": ["title", "company", "name_suffixes"]
+    }
+  },
+  "target_roles": ["ceo", "coo"],
+  "preferred_industries": ["manufacturing"],
+  "knobs": {
+    "strictness": 0.95,
+    "tier2_floor": 0.5,
+    "include_adjacent_execs": true,
+    "skip_big_brands": true,
+    "big_brand_max": 0.5,
+    "disqualified_reject": 0.7,
+    "disqualified_max_tier1": 0.3,
+    "industry_focus": ["manufacturing"],
+    "min_fit": 1
+  },
+  "rationale": "Owner-operators buy this."
+}
