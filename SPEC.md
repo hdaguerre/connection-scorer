@@ -57,7 +57,7 @@ Plus `target_roles`, `preferred_industries` and `knobs`. Each question lists the
 - [x] Steps 1–2: scaffold, CSV detection, scoring (mock + real Jev), tiers, results, export, tuning.
 - [x] Step 3: Workflow B live. Claude-written rubric in ~16 s. The 30 fixture contacts tier the way a human would; ~1,800 tokens per row ≈ $0.08 per 1k contacts.
 - [x] Step 4: Workflow A live. Reuses LinkedIn Profile Fetch + HarvestAPI `linkedin-company`; ~50 s and <$0.01 per sender. Tested on a public profile.
-- [x] Results UX: Nortal ABM look, a "why this tier" panel, re-score from Results, Tuning vs Filters.
+- [x] Results UX: same look as my ABM targeting app (target list creation, enrichment, scoring, positioning and offer advice), a "why this tier" panel, re-score from Results, Tuning vs Filters.
 - [x] Reliability checks (Sonnet 5.5, blind): 93% tier agreement on 170 Tier 1 CEOs. On a client's 505-contact list across all tiers: 77% exact / 94% within one step. Jev's main error: vendors, integrators and recruiters behind neutral company names.
 - [x] Company check (toggle, default on): Tier 1+2 companies → n8n (cache → Sonnet knowledge → LinkedIn fallback) → `company_kind` → re-score those contacts. On that list it removed every vendor/integrator/recruiter leak (0 big disagreements of that type, down from 6). Never-target agreement rose 93% → 95% and within-one-step 94% → 97%. Exact tier agreement stayed at 77%: the remaining gap is rules wording (e.g. "Director … leading the whole function" can't be judged from a title).
 - [x] Run history: every run kept in IndexedDB (Past runs on the Sender step), v1 "last" run migrated.
@@ -67,7 +67,6 @@ Plus `target_roles`, `preferred_industries` and `knobs`. Each question lists the
 
 ## Run locally
 ```
-cd apps/connection-scorer
 npm install
 npm run dev      # http://localhost:3000
 npm test
